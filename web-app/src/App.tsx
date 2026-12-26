@@ -1,6 +1,6 @@
-import { Box,Button,Container,Flex,Text } from '@chakra-ui/react';
+import { Box,Button,Card,Container,Flex,Heading,Text } from '@chakra-ui/react';
 import { FaPlus } from 'react-icons/fa';
-function app() {
+function App() {
   return (
     <>
       <Box
@@ -22,9 +22,28 @@ function app() {
             登録
           </Button>
         </Flex>
+        <SummaryCard title="収入履歴">
+          <Text>ここに収入履歴の内容が入ります。</Text>
+        </SummaryCard>
       </Container>
     </>
   );
 }
 
-export default app;
+const SummaryCard: React.FC<{ 
+  title: string ;
+  children: React.ReactNode;
+  }> = ({ title, children }) => {
+  return (
+    <Card.Root variant="elevated">
+      <Card.Header>
+        <Heading size="md">{title}</Heading>
+      </Card.Header>
+      <Card.Body>
+        {children}
+      </Card.Body>
+    </Card.Root>
+  );
+};
+
+export default App;
