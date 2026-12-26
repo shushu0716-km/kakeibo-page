@@ -1,4 +1,4 @@
-import { Button,Box,Text } from '@chakra-ui/react';
+import { Box,Button,Container,Text } from '@chakra-ui/react';
 function app() {
   return (
     <>
@@ -14,9 +14,11 @@ function app() {
           シンプル家計簿
         </Text>
       </Box>
-      <Button colorScheme="teal">登録
-
-      </Button>
+      <Container as="main" maxW="4xl" py={6}>
+        <Button colorScheme="teal" fontWeight="bold">
+          登録
+        </Button>
+      </Container>
     </>
   );
 }
