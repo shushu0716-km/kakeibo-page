@@ -1,7 +1,11 @@
+import { Button,Heading } from '@chakra-ui/react';
 function app() {
   return (
     <>
-      <h1>シンプル家計簿アプリ</h1>
+      <Heading as="h1">シンプル家計簿アプリ</Heading>
+      <Button colorScheme="teal">登録
+        
+      </Button>
     </>
   );
 }
