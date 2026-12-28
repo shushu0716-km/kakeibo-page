@@ -2,7 +2,11 @@ import { Button,Card,Container,Flex,Heading,Text,Grid,GridItem } from '@chakra-u
 import { FaPlus } from 'react-icons/fa';
 import{ RecentIncomeTransactionList,RecentExpenseTransactionList } from '@/components/TransactionList';
 import { Header } from '@/components/Header';
+import {useNavigate} from 'react-router';
+
 function Home() {
+  const navigate = useNavigate();
+
   return (
     <>
       <Header />
@@ -15,7 +19,7 @@ function Home() {
         <Grid templateColumns="repeat(2, 1fr)" gap={6}>
           <GridItem colSpan={2}>
             <Flex justifyContent="flex-end">
-              <Button colorScheme="teal" fontWeight="bold">
+              <Button colorScheme="teal" fontWeight="bold" onClick={() => navigate('/input')}>
                 <FaPlus />
                 登録
               </Button>
