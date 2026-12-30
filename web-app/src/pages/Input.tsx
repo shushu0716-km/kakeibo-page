@@ -1,7 +1,8 @@
 import {Header} from '@/components/Header'
-import{Button,Center,Container,Field,HStack,Input,RadioGroup,RadioGroupItem,VStack} from '@chakra-ui/react'
+import{Button,Center,Container,Field,HStack,Input,RadioGroup,VStack} from '@chakra-ui/react'
 import React from 'react'
 import {useNavigate} from 'react-router'
+import { useAddTransactions } from '../hooks/useAddTransactions'
 
 type TransactionType = 'income' | 'expense';
 
@@ -10,16 +11,25 @@ function InputPage() {
   const [item, setItem] = React.useState('');
   const [amount, setAmount] = React.useState('');
   const [date, setDate] = React.useState('');
+  const {addTransaction,createTransactionData}=useAddTransactions();
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async(e: React.FormEvent) => {
     e.preventDefault();
-    let adjustedAmount = Number(amount);
-    if (transactionType === 'expense' && adjustedAmount > 0) {
-      adjustedAmount = -adjustedAmount;
-    }
-    console.log({item,adjustedAmount,date});
+    const adjustedAmount = Number(amount);
+    const transactionData = createTransactionData(
+      transactionType,
+      item,
+      adjustedAmount,
+      date
+    );
+    try{
+    await addTransaction(transactionData);
     navigate('/');
+    }catch(err){
+      alert("取引の追加に失敗しました");
+      console.error(err);
+    }
   };
   const onCancel = () => {
     navigate('/');
@@ -31,7 +41,7 @@ function InputPage() {
       <Container as="main" maxW="4xl" py={6}>
         <Center>
           <VStack maxW="xl" width="full" gap={4} as="form" onSubmit={handleSubmit}>
-              <RadioGroup.Root defaultValue="expense" onValueChange={(e) => setTransactionType(e as TransactionType)}>
+              <RadioGroup.Root defaultValue="expense" onValueChange={(e) => setTransactionType(e.value as TransactionType)}>
                 <HStack gap={4}>
                   <RadioGroup.Item value="expense">
                     <RadioGroup.ItemHiddenInput/>
