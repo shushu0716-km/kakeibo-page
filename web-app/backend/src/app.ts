@@ -4,11 +4,12 @@ import { env } from './env.js'
 import {Client} from "pg";
 
 const client =new Client({
-  host:"localhost",
-  port:5432,
-  database:"kakeibo_db",
-  user:"postgres",
-  password:"mysecretpassword",
+  host:env.DATABASE_HOST,
+  port:env.DATABASE_PORT,
+  database:env.DATABASE_NAME,
+  user:env.DATABASE_USER,
+  password:env.DATABASE_PASSWORD,
+  ssl:{rejectUnauthorized:false}
 });
 await client.connect();
 const toYMD=(d:Date)=>{
